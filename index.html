@@ -66,6 +66,13 @@
       border: 2px solid #E6DACB;
     }
 
+    /* 條列式容器：確保不被 overflow 折疊或隱藏 */
+    .student-list-box {
+      display: block;
+      width: 100%;
+      overflow: visible;
+    }
+
     /* 浮動按鈕效果 */
     .cute-btn {
       transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -249,8 +256,7 @@
           尚無當天連絡本紀錄。
         </div>
       </div>
-
-      <!-- 學生表現卡片網格 -->
+      <!-- 學生表現條列式清單 -->
       <div>
         <div class="flex items-center justify-between mb-3 px-1">
           <h3 class="text-lg font-black text-cocoa-700 flex items-center gap-2">
@@ -258,207 +264,25 @@
             <span>學生作業、練單字與成績一覽</span>
           </h3>
           <span id="parentCardCount" class="text-xs font-bold px-3 py-1 rounded-full bg-cocoa-200 text-cocoa-700">
-            共 0 位
+            共 0 位學生
           </span>
         </div>
 
-        <div id="parentCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          <!-- 動態產生學生卡片 -->
+        <!-- 條列式垂直清單容器 -->
+        <div id="parentCardsContainer" class="cute-card student-list-box divide-y divide-cocoa-200">
+          <!-- 動態產生條列式學生列 -->
         </div>
 
         <!-- 無資料空狀態 -->
         <div id="parentEmptyState" class="hidden cute-card p-10 text-center">
           <div class="text-5xl mb-3">🍪</div>
-          <h4 class="text-lg font-black text-cocoa-700 mb-1">目前這個日期還沒有紀錄喔！</h4>
-          <p class="text-sm text-cocoa-500 font-medium">請切換其他日期，或等待老師更新今日聯絡簿。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 2. 老師管理後台 ==================== -->
-    <section id="teacherView" class="hidden space-y-6">
-      <!-- 後台標題與快速操作 -->
-      <div class="cute-card p-5 sm:p-6 bg-gradient-to-r from-cocoa-200/80 to-cocoa-100 border-2 border-cocoa-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-cocoa-700 text-xs font-bold shadow-sm mb-2">
-            👩‍🏫 老師管理後台（已登入）
-          </span>
-          <h2 class="text-2xl font-black text-cocoa-700">課堂紀錄填寫與管理</h2>
-          <p class="text-xs sm:text-sm text-cocoa-600 font-medium mt-0.5">
-            帳號：<span class="font-bold">yhstella2@gmail.com</span>｜修改後記得點擊「儲存當日紀錄」喔！
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
+          <h4 class="text-lg font-black text-cocoa-700 mb-1">目前沒有符合篩選的學生喔！</h4>
+          <p class="text-sm text-cocoa-500 font-medium mb-4">請切換其他日期，或重設學生篩選查看全班名單。</p>
           <button
-            onclick="switchView('parent')"
-            class="cute-btn px-4 py-2 rounded-2xl bg-white text-cocoa-700 border-2 border-cocoa-300 font-bold text-xs sm:text-sm"
+            onclick="resetParentFilter()"
+            class="cute-btn px-4 py-2 rounded-2xl bg-cocoa-600 text-white text-xs font-bold"
           >
-            👀 預覽家長畫面
-          </button>
-          <button
-            onclick="logoutTeacher()"
-            class="cute-btn px-4 py-2 rounded-2xl bg-coral-50 text-coral-600 border-2 border-coral-100 font-bold text-xs sm:text-sm"
-          >
-            🚪 登出
-          </button>
-        </div>
-      </div>
-
-      <!-- 步驟 1 & 2：選擇上課日期 + 固定學生名單管理 -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- 選擇上課日期 -->
-        <div class="lg:col-span-5 cute-card p-5">
-          <h3 class="text-base font-black text-cocoa-700 flex items-center gap-2 mb-3">
-            <span>📅</span>
-            <span>1. 選擇或輸入上課日期</span>
-          </h3>
-          <input
-            type="date"
-            id="teacherDateInput"
-            onchange="loadTeacherDateForm()"
-            class="w-full px-4 py-3 rounded-2xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-700 font-bold text-base focus:outline-none focus:border-cocoa-500"
-          />
-          <p class="text-xs text-cocoa-500 mt-2.5 font-medium leading-relaxed">
-            💡 切換日期會自動載入該日期已儲存的資料；若為新日期，則會自動帶入固定學生名單供您勾選與輸入。
-          </p>
-          <div id="teacherDateStatus" class="mt-3 px-3 py-2 rounded-xl bg-cocoa-100 text-cocoa-700 text-xs font-bold">
-            載入中...
-          </div>
-        </div>
-
-        <!-- 管理固定學生名單 -->
-        <div class="lg:col-span-7 cute-card p-5">
-          <h3 class="text-base font-black text-cocoa-700 flex items-center gap-2 mb-3">
-            <span>🧸</span>
-            <span>2. 管理固定學生名單</span>
-          </h3>
-          <div class="flex gap-2 mb-3">
-            <input
-              type="text"
-              id="newStudentNameInput"
-              placeholder="輸入新學生姓名（例如：王小明）"
-              onkeydown="if(event.key==='Enter') addStudent()"
-              class="flex-1 px-4 py-2.5 rounded-2xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-700 font-bold text-sm focus:outline-none focus:border-cocoa-500"
-            />
-            <button
-              onclick="addStudent()"
-              class="cute-btn px-4 py-2.5 rounded-2xl bg-cocoa-600 hover:bg-cocoa-700 text-white font-bold text-sm shadow-sm shrink-0"
-            >
-              ➕ 新增學生
-            </button>
-          </div>
-          <div id="teacherStudentListChips" class="flex flex-wrap gap-2 max-h-28 overflow-y-auto pr-1">
-            <!-- 動態產生學生標籤與刪除按鈕 -->
-          </div>
-        </div>
-      </div>
-
-      <!-- 步驟 3：當天全班連絡本 -->
-      <div class="cute-card p-5">
-        <h3 class="text-base font-black text-cocoa-700 flex items-center gap-2 mb-3">
-          <span>📒</span>
-          <span>3. 當天連絡本（全班共同顯示）</span>
-        </h3>
-        <textarea
-          id="teacherNotebookInput"
-          rows="4"
-          placeholder="請輸入今日回家作業、下次小考範圍或給家長的提醒事項..."
-          class="w-full px-4 py-3 rounded-2xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-800 font-medium text-sm sm:text-base focus:outline-none focus:border-cocoa-500 leading-relaxed"
-        ></textarea>
-      </div>
-
-      <!-- 步驟 4：個別學生作業、練單字、成績與注意事項 -->
-      <div class="cute-card p-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <h3 class="text-base font-black text-cocoa-700 flex items-center gap-2">
-            <span>✏️</span>
-            <span>4. 學生作業、練單字、成績與注意事項</span>
-          </h3>
-          <div class="flex flex-wrap items-center gap-2">
-            <button
-              onclick="checkAllHomework(true)"
-              class="cute-btn px-3 py-1.5 rounded-xl bg-sage-50 text-sage-600 border border-sage-100 text-xs font-bold"
-            >
-              ✅ 作業全勾
-            </button>
-            <button
-              onclick="checkAllVocab(true)"
-              class="cute-btn px-3 py-1.5 rounded-xl bg-sage-50 text-sage-600 border border-sage-100 text-xs font-bold"
-            >
-              ⭐ 單字全勾
-            </button>
-            <button
-              onclick="checkAllHomework(false)"
-              class="cute-btn px-3 py-1.5 rounded-xl bg-coral-50 text-coral-600 border border-coral-100 text-xs font-bold"
-            >
-              ⬜ 作業全取消
-            </button>
-            <button
-              onclick="checkAllVocab(false)"
-              class="cute-btn px-3 py-1.5 rounded-xl bg-coral-50 text-coral-600 border border-coral-100 text-xs font-bold"
-            >
-              ⬜ 單字全取消
-            </button>
-          </div>
-        </div>
-
-        <!-- 響應式表格容器 -->
-        <div class="overflow-x-auto rounded-2xl border-2 border-cocoa-300">
-          <table class="w-full text-left border-collapse min-w-[780px]">
-            <thead>
-              <tr class="bg-cocoa-200/70 text-cocoa-700 text-xs sm:text-sm font-black">
-                <th class="py-3.5 px-4 w-32">學生名字</th>
-                <th class="py-3.5 px-3 w-24 text-center">作業已交</th>
-                <th class="py-3.5 px-3 w-28 text-center">有沒有練單字</th>
-                <th class="py-3.5 px-3 w-44">當天考試成績</th>
-                <th class="py-3.5 px-4">學生需注意事項</th>
-              </tr>
-            </thead>
-            <tbody id="teacherTableBody" class="divide-y divide-cocoa-200 bg-white">
-              <!-- 動態產生輸入列 -->
-            </tbody>
-          </table>
-        </div>
-
-        <!-- 儲存大按鈕 -->
-        <div class="mt-6 flex flex-col sm:flex-row items-center justify-end gap-3">
-          <button
-            onclick="saveTodayRecord()"
-            class="cute-btn w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-cocoa-600 to-cocoa-500 hover:from-cocoa-700 hover:to-cocoa-600 text-white font-black text-base shadow-lg flex items-center justify-center gap-2"
-          >
-            <span>💾</span>
-            <span>儲存當日紀錄</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 資料備份與工具區 -->
-      <div class="cute-card p-5">
-        <h3 class="text-base font-black text-cocoa-700 flex items-center gap-2 mb-3">
-          <span>🧰</span>
-          <span>資料備份與管理小工具</span>
-        </h3>
-        <div class="flex flex-wrap gap-2.5">
-          <button
-            onclick="exportJsonBackup()"
-            class="cute-btn px-4 py-2.5 rounded-2xl bg-cocoa-100 text-cocoa-700 border-2 border-cocoa-300 font-bold text-xs sm:text-sm flex items-center gap-1.5"
-          >
-            <span>📤</span>
-            <span>匯出 JSON 備份</span>
-          </button>
-
-          <label class="cute-btn px-4 py-2.5 rounded-2xl bg-cocoa-100 text-cocoa-700 border-2 border-cocoa-300 font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
-            <span>📥</span>
-            <span>匯入 JSON 備份</span>
-            <input type="file" accept=".json" onchange="importJsonBackup(event)" class="hidden" />
-          </label>
-
-          <button
-            onclick="confirmClearData()"
-            class="cute-btn px-4 py-2.5 rounded-2xl bg-coral-50 text-coral-600 border-2 border-coral-100 font-bold text-xs sm:text-sm flex items-center gap-1.5"
-          >
-            <span>🧹</span>
-            <span>重置範例資料</span>
+            顯示全部學生
           </button>
         </div>
       </div>
@@ -475,222 +299,292 @@
         ✕
       </button>
 
-      <div class="text-center mb-5">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-cocoa-500 to-cocoa-700 text-white text-2xl flex items-center justify-center shadow-md mb-3">
-          🔐
+      window.renderParentView = function () {
+        const dateVal = document.getElementById("parentDateSelect").value;
+        const studentVal = document.getElementById("parentStudentFilter").value;
+        const notebookDateEl = document.getElementById("parentNotebookDate");
+        const notebookContentEl = document.getElementById("parentNotebookContent");
+        const cardsContainer = document.getElementById("parentCardsContainer");
+        const emptyState = document.getElementById("parentEmptyState");
+        const cardCountEl = document.getElementById("parentCardCount");
+        const summaryStatsEl = document.getElementById("parentSummaryStats");
+
+        cardsContainer.innerHTML = "";
+        summaryStatsEl.innerHTML = "";
+
+        const record = dateVal ? appData.records[dateVal] : null;
+        if (!record) {
+          notebookDateEl.textContent = "尚無日期紀錄";
+          notebookContentEl.textContent = "老師尚未發布這天的聯絡簿內容喔！";
+          cardCountEl.textContent = "共 0 位";
+          cardsContainer.classList.add("hidden");
+          emptyState.classList.remove("hidden");
+          return;
+        }
+
+        emptyState.classList.add("hidden");
+        notebookDateEl.textContent = `上課日期：${dateVal}`;
+        notebookContentEl.textContent = record.notebook?.trim() || "今日無特別補充事項，回家記得休息喔 🌸";
+
+        const students = appData.students || [];
+        const filteredStudents = studentVal === "ALL" ? students : students.filter((s) => s === studentVal);
+
+        // 統計
+        let doneCount = 0;
+        let notDoneCount = 0;
+        let vocabDoneCount = 0;
+
+        students.forEach((name) => {
+          const entry = record.entries?.[name] || { homeworkDone: false, vocabPracticed: false, score: "", note: "" };
+          if (entry.homeworkDone) doneCount++;
+          else notDoneCount++;
+          if (entry.vocabPracticed) vocabDoneCount++;
+        });
+
+        summaryStatsEl.innerHTML = `
+          <span class="px-3 py-1.5 rounded-2xl bg-sage-50 text-sage-600 border border-sage-100 text-xs font-black">✅ 作業已交 ${doneCount}</span>
+          <span class="px-3 py-1.5 rounded-2xl bg-coral-50 text-coral-600 border border-coral-100 text-xs font-black">⏰ 作業未交 ${notDoneCount}</span>
+          <span class="px-3 py-1.5 rounded-2xl bg-cocoa-200 text-cocoa-700 border border-cocoa-300 text-xs font-black">⭐ 已練單字 ${vocabDoneCount}/${students.length}</span>
+        `;
+
+        cardCountEl.textContent = `顯示 ${filteredStudents.length} 位`;
+        <!-- 管理固定學生名單 -->
+        <div class="lg:col-span-7 cute-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-base font-black text-cocoa-700 flex items-center gap-2">
+              <span>🧸</span>
+              <span>2. 管理固定學生名單</span>
+            </h3>
+            <button
+              onclick="restoreDefaultStudents()"
+              class="cute-btn px-3 py-1 rounded-xl bg-cocoa-100 text-cocoa-700 border border-cocoa-300 text-xs font-bold"
+            >
+              ↺ 還原預設名單
+            </button>
+          </div>
+          <div class="flex gap-2 mb-3">
+            <input
+              type="text"
+              id="newStudentNameInput"
+              placeholder="輸入新學生姓名（例如：王小明）"
+              onkeydown="if(event.key==='Enter') addStudent()"
+              class="flex-1 px-4 py-2.5 rounded-2xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-700 font-bold text-sm focus:outline-none focus:border-cocoa-500"
+            />
+            <button
+              onclick="addStudent()"
+              class="cute-btn px-4 py-2.5 rounded-2xl bg-cocoa-600 hover:bg-cocoa-700 text-white font-bold text-sm shadow-sm shrink-0"
+            >
+              ➕ 新增學生
+            </button>
+          </div>
+          <div id="teacherStudentListChips" class="flex flex-wrap gap-2 max-h-32 overflow-y-auto pr-1">
+            <!-- 動態產生學生標籤與刪除按鈕 -->
+          </div>
         </div>
-        <h3 class="text-xl font-black text-cocoa-700">老師管理後台登入</h3>
-        <p class="text-xs text-cocoa-500 font-medium mt-1">請輸入管理者帳號與密碼以編輯聯絡簿與成績</p>
       </div>
-
-      <form onsubmit="handleLogin(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-cocoa-600 mb-1.5 ml-1">管理者帳號 (Email)</label>
-          <input
-            type="email"
-            id="loginEmail"
-            required
-            placeholder="yhstella2@gmail.com"
-            class="w-full px-4 py-3 rounded-2xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-700 font-bold text-sm focus:outline-none focus:border-cocoa-500"
-          />
+        <!-- 條列式學生填寫清單 -->
+        <div id="teacherListContainer" class="student-list-box rounded-2xl border-2 border-cocoa-300 bg-white divide-y divide-cocoa-200">
+          <!-- 動態產生條列式輸入列 -->
         </div>
-        <div>
-          <label class="block text-xs font-bold text-cocoa-600 mb-1.5 ml-1">密碼</label>
-          <input
-            type="password"
-            id="loginPassword"
-            required
-            placeholder="請輸入密碼"
-            class="w-full px-4 py-3 rounded-2xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-700 font-bold text-sm focus:outline-none focus:border-cocoa-500"
-          />
-        </div>
-        <p id="loginError" class="hidden text-xs font-bold text-coral-600 bg-coral-50 px-3 py-2 rounded-xl border border-coral-100">
-          帳號或密碼不正確，請再試一次！
-        </p>
-        <button
-          type="submit"
-          class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-cocoa-600 to-cocoa-500 hover:from-cocoa-700 hover:to-cocoa-600 text-white font-black text-sm shadow-md"
-        >
-          進入管理後台 ✨
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== 通用確認對話框 Modal (取代 confirm) ==================== -->
-  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-cocoa-800/35 backdrop-blur-sm">
-    <div class="cute-card w-full max-w-sm p-6 text-center">
-      <div class="text-4xl mb-2">🥺</div>
-      <h4 id="confirmTitle" class="text-lg font-black text-cocoa-700 mb-2">確定要執行嗎？</h4>
-      <p id="confirmMessage" class="text-sm text-cocoa-600 font-medium mb-5">這個動作無法復原喔。</p>
-      <div class="flex gap-2.5 justify-center">
-        <button
-          onclick="closeConfirmModal()"
-          class="cute-btn px-5 py-2.5 rounded-2xl bg-cocoa-200 text-cocoa-700 font-bold text-sm"
-        >
-          取消
-        </button>
-        <button
-          id="confirmActionBtn"
-          class="cute-btn px-5 py-2.5 rounded-2xl bg-coral-500 text-white font-bold text-sm shadow-sm"
-        >
-          確定
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== Toast 提示訊息 ==================== -->
-  <div
-    id="toast"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-cocoa-700 text-white font-bold text-sm shadow-xl flex items-center gap-2"
-  >
-    <span id="toastIcon">✨</span>
-    <span id="toastText">已儲存成功！</span>
-  </div>
-
-  <!-- ==================== 主程式邏輯 (支援雲端同步與本機離線暫存) ==================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // ==================== 系統設定 ====================
     const ADMIN_EMAIL = "yhstella2@gmail.com";
     const ADMIN_PASS = "4433221";
-    const LOCAL_KEY = "grade7_class_data_v1";
+    const STORAGE_KEY = "class7_notebook_data_v1";
 
-    // 取得今天日期 YYYY-MM-DD
+    // 預設固定學生名單（確保永遠有學生可顯示）
+    const DEFAULT_STUDENTS = [
+      { id: "stu_1", name: "王小明" },
+      { id: "stu_2", name: "林小美" },
+      { id: "stu_3", name: "陳志豪" },
+      { id: "stu_4", name: "張雅婷" }
+    ];
+
+    const firebaseConfig = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    const hasFirebaseConfig = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+
     function getTodayString() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
     }
 
-    // 預設範例資料（示範純文字成績與練單字欄位）
     function getDefaultData() {
       const today = getTodayString();
       return {
-        students: ["陳小兔", "林小熊", "張小貓", "王小狗", "黃小鴨"],
+        students: DEFAULT_STUDENTS.map((s) => ({ ...s })),
         records: {
           [today]: {
-            notebook: "1. 國文習作第 3 課完成並請家長簽名。\n2. 英文單字 Unit 2 下週一小考，記得每天練習單字！\n3. 記得攜帶水壺與衛生紙喔 🧸",
+            notebook: "1. 國文習作第 3 回\n2. 英文單字 Unit 2 複習與聽寫準備\n3. 明日攜帶藍色原子筆與聯絡簿簽名",
             entries: {
-              "陳小兔": { homeworkDone: true, vocabPracticed: true, score: "96分", note: "表現很棒，字跡非常工整！" },
-              "林小熊": { homeworkDone: true, vocabPracticed: true, score: "88 / 進步很多", note: "計算粗心錯一題，回家再檢查一下喔。" },
-              "張小貓": { homeworkDone: false, vocabPracticed: false, score: "補考待完成", note: "今日習作忘記帶，單字也要記得練習。" },
-              "王小狗": { homeworkDone: true, vocabPracticed: true, score: "A+", note: "課堂積極回答問題，很棒！" },
-              "黃小鴨": { homeworkDone: true, vocabPracticed: false, score: "85分", note: "穩定進步中，回家記得練單字 ✨" }
+              stu_1: { homeworkDone: true, vocabPracticed: true, score: "95分", note: "上課專心，字體工整！" },
+              stu_2: { homeworkDone: true, vocabPracticed: true, score: "A+", note: "單字全對，表現很棒。" },
+              stu_3: { homeworkDone: false, vocabPracticed: false, score: "補考待完成", note: "數學訂正尚未繳交，請今晚補齊。" },
+              stu_4: { homeworkDone: true, vocabPracticed: false, score: "88分", note: "記得完成今日單字練習。" }
             }
           }
         }
       };
     }
 
-    // 全域狀態
+    // 正規化與遷移舊版資料（支援字串陣列或物件陣列，並保證永遠有學生）
+    function normalizeAppData(raw) {
+      const fallback = getDefaultData();
+      if (!raw || typeof raw !== "object") return fallback;
+
+      let students = [];
+      if (Array.isArray(raw.students) && raw.students.length > 0) {
+        students = raw.students
+          .map((item, idx) => {
+            if (typeof item === "string") {
+              const name = item.trim();
+              return name ? { id: `stu_${idx + 1}_${name}`, name } : null;
+            }
+            if (item && typeof item === "object") {
+              const name = String(item.name || "").trim();
+              const id = String(item.id || `stu_${idx + 1}`).trim();
+              return name ? { id, name } : null;
+            }
+            return null;
+          })
+          .filter(Boolean);
+      }
+
+      if (students.length === 0) {
+        students = DEFAULT_STUDENTS.map((s) => ({ ...s }));
+      }
+
+      const records = raw.records && typeof raw.records === "object" ? raw.records : {};
+      // 遷移舊版以「學生名字」為 key 的 entries 到 student.id
+      Object.keys(records).forEach((dateKey) => {
+        const rec = records[dateKey];
+        if (!rec || typeof rec !== "object") return;
+        const oldEntries = rec.entries && typeof rec.entries === "object" ? rec.entries : {};
+        const migratedEntries = {};
+        students.forEach((stu) => {
+          if (oldEntries[stu.id]) {
+            migratedEntries[stu.id] = oldEntries[stu.id];
+          } else if (oldEntries[stu.name]) {
+            migratedEntries[stu.id] = oldEntries[stu.name];
+          } else {
+            migratedEntries[stu.id] = {
+              homeworkDone: false,
+              vocabPracticed: false,
+              score: "",
+              note: ""
+            };
+          }
+        });
+        records[dateKey] = {
+          notebook: typeof rec.notebook === "string" ? rec.notebook : "",
+          entries: migratedEntries
+        };
+      });
+
+      if (Object.keys(records).length === 0) {
+        return { students, records: fallback.records };
+      }
+
+      return { students, records };
+    }
+
     let appData = getDefaultData();
     let isTeacherLoggedIn = false;
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let docRef = null;
     let isCloudConnected = false;
 
-    // 讀取本機資料（離線或 GitHub Pages 無環境變數時自動使用）
     function loadFromLocal() {
       try {
-        const raw = window.localStorage ? window.localStorage.getItem(LOCAL_KEY) : null;
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.students) && parsed.records) {
-            appData = parsed;
-          }
+          appData = normalizeAppData(JSON.parse(raw));
+        } else {
+          appData = getDefaultData();
         }
       } catch (e) {
-        console.warn("讀取本機資料略過：", e);
+        console.warn("讀取本機資料失敗，改用預設名單：", e);
+        appData = getDefaultData();
       }
+      saveToLocal();
     }
 
     function saveToLocal() {
       try {
-        if (window.localStorage) {
-          window.localStorage.setItem(LOCAL_KEY, JSON.stringify(appData));
-        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
       } catch (e) {
-        console.warn("寫入本機資料略過：", e);
+        console.warn("儲存本機資料失敗：", e);
       }
     }
 
-    // 儲存資料（同時寫入雲端與本機）
     async function persistData() {
+      appData = normalizeAppData(appData);
       saveToLocal();
-      if (isCloudConnected && docRef && currentUser) {
+      if (hasFirebaseConfig && window.__class7DocRef && window.__class7SetDoc) {
         try {
-          await setDoc(docRef, {
-            students: appData.students,
-            records: appData.records,
-            updatedAt: new Date().toISOString()
-          });
+          await window.__class7SetDoc(
+            window.__class7DocRef,
+            {
+              students: appData.students,
+              records: appData.records,
+              updatedAt: new Date().toISOString()
+            },
+            { merge: true }
+          );
           showToast("已儲存並同步至雲端！", "☁️");
+          return;
         } catch (err) {
-          console.error("雲端儲存失敗：", err);
-          showToast("已暫存本機（雲端同步失敗）", "⚠️");
+          console.error("雲端寫入失敗：", err);
+          showToast("已存於本機（雲端同步失敗）", "💾");
+          return;
         }
-      } else {
-        showToast("已儲存當日紀錄！", "💾");
       }
+      showToast("已儲存至本機（國七班）！", "💾");
     }
 
-    // 初始化雲端資料庫（若環境提供設定則啟用即時同步）
     async function initCloudSync() {
+      loadFromLocal();
+      renderAll();
+
       const banner = document.getElementById("syncBanner");
       const bannerText = document.getElementById("syncBannerText");
 
+      if (!hasFirebaseConfig) {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      banner.classList.remove("hidden");
+      bannerText.textContent = "正在連接雲端資料庫...";
+
       try {
-        if (typeof __firebase_config === "undefined") {
-          loadFromLocal();
-          renderAll();
-          return;
-        }
-
-        banner.classList.remove("hidden");
-        bannerText.textContent = "正在連線即時資料庫...";
-
-        const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
-        const firebaseConfig = JSON.parse(__firebase_config);
         const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
+        const db = getFirestore(app);
+        const docRef = doc(db, "class7", "main");
+        window.__class7DocRef = docRef;
+        window.__class7SetDoc = setDoc;
 
-        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          currentUser = cred.user;
-        } else {
-          const cred = await signInAnonymously(auth);
-          currentUser = cred.user;
-        }
-
-        // 遵守嚴格路徑規範
-        docRef = doc(db, "artifacts", appId, "public", "data", "grade7_classroom", "main_board");
-        isCloudConnected = true;
-
-        // 即時監聽
         onSnapshot(
           docRef,
-          (snapshot) => {
-            if (snapshot.exists()) {
-              const cloud = snapshot.data();
-              if (cloud && Array.isArray(cloud.students) && cloud.records) {
-                appData = {
-                  students: cloud.students,
-                  records: cloud.records
-                };
+          (snap) => {
+            isCloudConnected = true;
+            if (snap.exists()) {
+              const cloudData = snap.data();
+              if (cloudData && typeof cloudData === "object") {
+                appData = normalizeAppData(cloudData);
                 saveToLocal();
               }
             } else {
-              // 雲端尚無資料，先寫入預設範例資料
               setDoc(docRef, {
                 students: appData.students,
                 records: appData.records,
@@ -798,6 +692,7 @@
 
     // ==================== 家長檢視渲染 ====================
     function renderParentSelectors() {
+      appData = normalizeAppData(appData);
       const dateSelect = document.getElementById("parentDateSelect");
       const studentFilter = document.getElementById("parentStudentFilter");
 
@@ -808,9 +703,10 @@
       dateSelect.innerHTML = "";
 
       if (dates.length === 0) {
+        const today = getTodayString();
         const opt = document.createElement("option");
-        opt.value = "";
-        opt.textContent = "尚無紀錄日期";
+        opt.value = today;
+        opt.textContent = `${today}（今日）`;
         dateSelect.appendChild(opt);
       } else {
         dates.forEach((d, idx) => {
@@ -819,29 +715,30 @@
           opt.textContent = idx === 0 ? `${d}（最新）` : d;
           dateSelect.appendChild(opt);
         });
-        if (dates.includes(currentSelectedDate)) {
-          dateSelect.value = currentSelectedDate;
-        } else {
-          dateSelect.value = dates[0];
-        }
+        dateSelect.value = dates.includes(currentSelectedDate) ? currentSelectedDate : dates[0];
       }
 
-      // 學生篩選選項
       studentFilter.innerHTML = `<option value="ALL">全部學生（顯示全班）</option>`;
-      (appData.students || []).forEach((name) => {
+      appData.students.forEach((stu) => {
         const opt = document.createElement("option");
-        opt.value = name;
-        opt.textContent = name;
+        opt.value = stu.id;
+        opt.textContent = stu.name;
         studentFilter.appendChild(opt);
       });
-      if ([...studentFilter.options].some((o) => o.value === currentSelectedStudent)) {
-        studentFilter.value = currentSelectedStudent;
-      }
+
+      const validIds = new Set(["ALL", ...appData.students.map((s) => s.id)]);
+      studentFilter.value = validIds.has(currentSelectedStudent) ? currentSelectedStudent : "ALL";
     }
 
+    window.resetParentFilter = function () {
+      document.getElementById("parentStudentFilter").value = "ALL";
+      renderParentView();
+    };
+
     window.renderParentView = function () {
-      const dateVal = document.getElementById("parentDateSelect").value;
-      const studentVal = document.getElementById("parentStudentFilter").value;
+      appData = normalizeAppData(appData);
+      const dateVal = document.getElementById("parentDateSelect").value || getTodayString();
+      const studentVal = document.getElementById("parentStudentFilter").value || "ALL";
       const notebookDateEl = document.getElementById("parentNotebookDate");
       const notebookContentEl = document.getElementById("parentNotebookContent");
       const cardsContainer = document.getElementById("parentCardsContainer");
@@ -852,29 +749,27 @@
       cardsContainer.innerHTML = "";
       summaryStatsEl.innerHTML = "";
 
-      const record = dateVal ? appData.records[dateVal] : null;
-      if (!record) {
-        notebookDateEl.textContent = "尚無日期紀錄";
-        notebookContentEl.textContent = "老師尚未發布這天的聯絡簿內容喔！";
-        cardCountEl.textContent = "共 0 位";
-        emptyState.classList.remove("hidden");
-        return;
+      const record = appData.records[dateVal] || { notebook: "", entries: {} };
+      notebookDateEl.textContent = `上課日期：${dateVal}`;
+      notebookContentEl.textContent = record.notebook?.trim() || "今日無特別補充事項，回家記得休息喔 ☕";
+
+      const students = appData.students;
+      const filteredStudents =
+        studentVal === "ALL" ? students : students.filter((s) => s.id === studentVal);
+
+      if (studentVal !== "ALL" && filteredStudents.length === 0) {
+        document.getElementById("parentStudentFilter").value = "ALL";
       }
 
-      emptyState.classList.add("hidden");
-      notebookDateEl.textContent = `上課日期：${dateVal}`;
-      notebookContentEl.textContent = record.notebook?.trim() || "今日無特別補充事項，回家記得休息喔 🌸";
+      const activeList = filteredStudents.length > 0 ? filteredStudents : students;
 
-      const students = appData.students || [];
-      const filteredStudents = studentVal === "ALL" ? students : students.filter((s) => s === studentVal);
-
-      // 統計
+      // 全班統計（永遠以固定名單為基準）
       let doneCount = 0;
       let notDoneCount = 0;
       let vocabDoneCount = 0;
 
-      students.forEach((name) => {
-        const entry = record.entries?.[name] || { homeworkDone: false, vocabPracticed: false, score: "", note: "" };
+      students.forEach((stu) => {
+        const entry = record.entries?.[stu.id] || { homeworkDone: false, vocabPracticed: false, score: "", note: "" };
         if (entry.homeworkDone) doneCount++;
         else notDoneCount++;
         if (entry.vocabPracticed) vocabDoneCount++;
@@ -886,65 +781,65 @@
         <span class="px-3 py-1.5 rounded-2xl bg-cocoa-200 text-cocoa-700 border border-cocoa-300 text-xs font-black">⭐ 已練單字 ${vocabDoneCount}/${students.length}</span>
       `;
 
-      cardCountEl.textContent = `顯示 ${filteredStudents.length} 位`;
+      cardCountEl.textContent = `共 ${activeList.length} 位學生`;
 
-      if (filteredStudents.length === 0) {
+      if (activeList.length === 0) {
+        cardsContainer.classList.add("hidden");
         emptyState.classList.remove("hidden");
         return;
       }
 
-      filteredStudents.forEach((name) => {
-        const entry = record.entries?.[name] || { homeworkDone: false, vocabPracticed: false, score: "", note: "" };
+      emptyState.classList.add("hidden");
+      cardsContainer.classList.remove("hidden");
+
+      activeList.forEach((stu) => {
+        const rowNumber = students.findIndex((s) => s.id === stu.id) + 1;
+        const entry = record.entries?.[stu.id] || { homeworkDone: false, vocabPracticed: false, score: "", note: "" };
         const isDone = Boolean(entry.homeworkDone);
         const isVocabDone = Boolean(entry.vocabPracticed);
         const scoreText = entry.score !== null && entry.score !== undefined ? String(entry.score).trim() : "";
+        const noteText = entry.note?.trim() || "今日表現穩定，無特別提醒事項 ✨";
 
-        const card = document.createElement("div");
-        card.className = "cute-card p-5 flex flex-col justify-between gap-4 hover:border-cocoa-400 transition-colors";
-        card.innerHTML = `
-          <div>
-            <!-- 頭部：學生姓名 + 純文字考試成績徽章 -->
-            <div class="flex items-start justify-between gap-3 mb-3">
-              <div>
-                <p class="text-[11px] font-bold text-cocoa-500">📅 ${dateVal}</p>
-                <h4 class="text-xl font-black text-cocoa-700 mt-0.5 flex items-center gap-1.5">
-                  <span>🧸</span>
-                  <span>${escapeHtml(name)}</span>
-                </h4>
-              </div>
-              <div class="px-3 py-2 rounded-2xl border-2 text-center max-w-[140px] bg-cocoa-100 text-cocoa-700 border-cocoa-300">
-                <div class="text-[10px] font-bold text-cocoa-500">考試成績</div>
-                <div class="text-sm font-black leading-tight mt-0.5 break-words">${scoreText ? escapeHtml(scoreText) : "—"}</div>
-              </div>
+        const row = document.createElement("div");
+        row.className = "p-4 sm:px-6 sm:py-4 hover:bg-cocoa-50/90 transition-colors block";
+        row.innerHTML = `
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <!-- 編號 + 學生姓名 -->
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-7 h-7 rounded-full bg-cocoa-200 text-cocoa-700 text-xs font-black flex items-center justify-center shrink-0">
+                ${rowNumber}
+              </span>
+              <h4 class="text-base sm:text-lg font-black text-cocoa-700 truncate flex items-center gap-1.5">
+                <span>${rowNumber}. ${escapeHtml(stu.name)}</span>
+              </h4>
             </div>
 
-            <!-- 作業繳交與練單字狀態標籤（並列顯示） -->
-            <div class="flex flex-wrap items-center gap-2 mb-3">
+            <!-- 狀態標籤 + 考試成績 -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
               ${
                 isDone
-                  ? `<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-sage-50 text-sage-600 border border-sage-100 text-xs font-black">✅ 作業已交</span>`
-                  : `<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-coral-50 text-coral-600 border border-coral-100 text-xs font-black">⏰ 作業未交</span>`
+                  ? `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-sage-50 text-sage-600 border border-sage-100 text-xs font-black">✅ 作業已交</span>`
+                  : `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-coral-50 text-coral-600 border border-coral-100 text-xs font-black">⏰ 作業未交</span>`
               }
               ${
                 isVocabDone
-                  ? `<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-sage-50 text-sage-600 border border-sage-100 text-xs font-black">⭐ 已練單字</span>`
-                  : `<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-coral-50 text-coral-600 border border-coral-100 text-xs font-black">📝 未練單字</span>`
+                  ? `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-sage-50 text-sage-600 border border-sage-100 text-xs font-black">⭐ 已練單字</span>`
+                  : `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-coral-50 text-coral-600 border border-coral-100 text-xs font-black">📝 未練單字</span>`
               }
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cocoa-100 text-cocoa-700 border border-cocoa-300 text-xs font-black">
+                <span>成績：</span>
+                <span>${scoreText ? escapeHtml(scoreText) : "—"}</span>
+              </span>
             </div>
           </div>
 
-          <!-- 注意事項區塊 -->
-          <div class="rounded-2xl bg-cocoa-50 border border-cocoa-300/80 p-3.5">
-            <div class="text-[11px] font-black text-cocoa-600 mb-1 flex items-center gap-1">
-              <span>💬</span>
-              <span>學生需注意事項</span>
-            </div>
-            <p class="text-xs sm:text-sm text-cocoa-800 font-medium leading-relaxed">
-              ${entry.note?.trim() ? escapeHtml(entry.note) : "今日表現穩定，無特別提醒事項 ✨"}
-            </p>
+          <!-- 注意事項 -->
+          <div class="mt-2.5 pl-10 text-xs sm:text-sm text-cocoa-700 font-medium leading-relaxed flex items-start gap-1.5">
+            <span class="text-cocoa-500 font-bold shrink-0">• 注意事項：</span>
+            <span class="text-cocoa-800">${escapeHtml(noteText)}</span>
           </div>
         `;
-        cardsContainer.appendChild(card);
+        cardsContainer.appendChild(row);
       });
     };
 
@@ -961,21 +856,22 @@
 
     // ==================== 老師管理後台邏輯 ====================
     function renderTeacherStudentChips() {
+      appData = normalizeAppData(appData);
       const container = document.getElementById("teacherStudentListChips");
       container.innerHTML = "";
 
-      if (appData.students.length === 0) {
-        container.innerHTML = `<span class="text-xs text-lavender-400 font-medium">尚未新增任何固定學生。</span>`;
-        return;
-      }
-
-      appData.students.forEach((name) => {
+      appData.students.forEach((stu, idx) => {
         const chip = document.createElement("span");
         chip.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cocoa-200 text-cocoa-700 text-xs font-bold border border-cocoa-300";
         chip.innerHTML = `
-          <span>${escapeHtml(name)}</span>
+          <span>${idx + 1}. ${escapeHtml(stu.name)}</span>
           <button
-            onclick="removeStudent('${escapeJs(name)}')"
+            onclick="renameStudent('${escapeJs(stu.id)}')"
+            class="px-1 rounded bg-white/80 text-cocoa-700 hover:bg-white text-[10px] font-black"
+            title="重新命名"
+          >✎</button>
+          <button
+            onclick="removeStudent('${escapeJs(stu.id)}')"
             class="w-4 h-4 rounded-full bg-white text-coral-600 hover:bg-coral-500 hover:text-white flex items-center justify-center text-[10px] font-black transition-colors"
             title="移除學生"
           >✕</button>
@@ -984,51 +880,90 @@
       });
     }
 
-    window.addStudent = function () {
+    window.restoreDefaultStudents = async function () {
+      appData.students = DEFAULT_STUDENTS.map((s) => ({ ...s }));
+      await persistData();
+      renderAll();
+      loadTeacherDateForm(true);
+      showToast("已還原預設固定學生名單！", "↺");
+    };
+
+    window.addStudent = async function () {
       const input = document.getElementById("newStudentNameInput");
       const name = input.value.trim();
       if (!name) return showToast("請先輸入學生姓名喔！", "⚠️");
-      if (appData.students.includes(name)) return showToast("這位學生已經在名單中了！", "ℹ️");
+      if (appData.students.some((s) => s.name === name)) return showToast("這位學生已經在名單中了！", "ℹ️");
 
-      appData.students.push(name);
+      const newId = `stu_${Date.now()}`;
+      appData.students.push({ id: newId, name });
       input.value = "";
-      renderTeacherStudentChips();
+      await persistData();
+      renderAll();
       loadTeacherDateForm(true);
       showToast(`已新增固定學生：${name}`, "🎉");
     };
 
-    window.removeStudent = function (name) {
+    window.renameStudent = function (studentId) {
+      const stu = appData.students.find((s) => s.id === studentId);
+      if (!stu) return;
+      const nextName = window.prompt ? null : null;
+      void nextName;
+      // 使用內嵌簡易重新命名提示（避免 confirm/alert 違規，改用 modal 或直接焦點）
       openConfirmModal(
-        `移除學生「${name}」？`,
-        "移除後固定名單將不再顯示這位學生（歷史備份仍可保留）。",
-        () => {
-          appData.students = appData.students.filter((s) => s !== name);
-          renderTeacherStudentChips();
+        `重新命名「${stu.name}」`,
+        "請在下方輸入新的學生姓名後按確認：",
+        async () => {
+          const inputEl = document.getElementById("renameStudentModalInput");
+          const trimmed = inputEl ? inputEl.value.trim() : "";
+          if (!trimmed) return showToast("姓名不可為空白！", "⚠️");
+          stu.name = trimmed;
+          await persistData();
+          renderAll();
           loadTeacherDateForm(true);
-          showToast(`已移除 ${name}`, "🗑️");
+          showToast(`已更新為：${trimmed}`, "✏️");
+        },
+        stu.name
+      );
+    };
+
+    window.removeStudent = function (studentId) {
+      const stu = appData.students.find((s) => s.id === studentId);
+      if (!stu) return;
+      if (appData.students.length <= 1) {
+        return showToast("至少需保留 1 位學生，可使用「還原預設名單」。", "⚠️");
+      }
+      openConfirmModal(
+        `移除學生「${stu.name}」？`,
+        "移除後固定名單將不再顯示這位學生（歷史備份仍可保留）。",
+        async () => {
+          appData.students = appData.students.filter((s) => s.id !== studentId);
+          await persistData();
+          renderAll();
+          loadTeacherDateForm(true);
+          showToast(`已移除 ${stu.name}`, "🗑️");
         }
       );
     };
 
     window.loadTeacherDateForm = function (preserveInputs = false) {
+      appData = normalizeAppData(appData);
       const dateInput = document.getElementById("teacherDateInput");
       if (!dateInput.value) dateInput.value = getTodayString();
       const dateVal = dateInput.value;
 
       const statusEl = document.getElementById("teacherDateStatus");
       const notebookInput = document.getElementById("teacherNotebookInput");
-      const tbody = document.getElementById("teacherTableBody");
+      const listContainer = document.getElementById("teacherListContainer");
 
-      // 如果切換學生名單時想要保留目前已輸入但還沒存檔的內容
       const tempEntries = {};
       if (preserveInputs) {
-        tbody.querySelectorAll("tr[data-student]").forEach((tr) => {
-          const s = tr.getAttribute("data-student");
-          tempEntries[s] = {
-            homeworkDone: tr.querySelector(".hw-check").checked,
-            vocabPracticed: tr.querySelector(".vocab-check").checked,
-            score: tr.querySelector(".score-input").value,
-            note: tr.querySelector(".note-input").value
+        listContainer.querySelectorAll("[data-student-id]").forEach((row) => {
+          const sid = row.getAttribute("data-student-id");
+          tempEntries[sid] = {
+            homeworkDone: row.querySelector(".hw-check").checked,
+            vocabPracticed: row.querySelector(".vocab-check").checked,
+            score: row.querySelector(".score-input").value,
+            note: row.querySelector(".note-input").value
           };
         });
       }
@@ -1039,65 +974,77 @@
       }
 
       if (existingRecord) {
-        statusEl.textContent = `✅ ${dateVal} 已有儲存紀錄（修改後請再次點擊儲存）`;
+        statusEl.textContent = `✅ ${dateVal} 已有儲存紀錄（共 ${appData.students.length} 位學生）`;
         statusEl.className = "mt-3 px-3 py-2 rounded-xl bg-sage-50 text-sage-600 text-xs font-bold border border-sage-100";
       } else {
-        statusEl.textContent = `✨ ${dateVal} 為全新日期，填寫完成後請記得儲存喔！`;
+        statusEl.textContent = `✨ ${dateVal} 為全新日期，已帶入 ${appData.students.length} 位固定學生`;
         statusEl.className = "mt-3 px-3 py-2 rounded-xl bg-cocoa-100 text-cocoa-700 text-xs font-bold border border-cocoa-300";
       }
 
-      tbody.innerHTML = "";
-      appData.students.forEach((name) => {
+      listContainer.innerHTML = "";
+      appData.students.forEach((stu, idx) => {
         const entry =
-          tempEntries[name] ||
-          existingRecord?.entries?.[name] || {
+          tempEntries[stu.id] ||
+          existingRecord?.entries?.[stu.id] || {
             homeworkDone: false,
             vocabPracticed: false,
             score: "",
             note: ""
           };
 
-        const tr = document.createElement("tr");
-        tr.setAttribute("data-student", name);
-        tr.className = "hover:bg-cocoa-50 transition-colors";
-        tr.innerHTML = `
-          <td class="py-3.5 px-4 font-black text-cocoa-700 text-sm whitespace-nowrap">
-            🧸 ${escapeHtml(name)}
-          </td>
-          <td class="py-3.5 px-3 text-center">
-            <input
-              type="checkbox"
-              class="cute-checkbox hw-check"
-              ${entry.homeworkDone ? "checked" : ""}
-              title="作業已交"
-            />
-          </td>
-          <td class="py-3.5 px-3 text-center">
-            <input
-              type="checkbox"
-              class="cute-checkbox vocab-check"
-              ${entry.vocabPracticed ? "checked" : ""}
-              title="有沒有練單字"
-            />
-          </td>
-          <td class="py-3.5 px-3">
-            <input
-              type="text"
-              placeholder="如 95分 / A+ / 補考"
-              value="${escapeHtml(String(entry.score ?? ""))}"
-              class="score-input w-full px-3 py-2 rounded-xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-700 font-bold text-sm focus:outline-none focus:border-cocoa-500"
-            />
-          </td>
-          <td class="py-3.5 px-4">
-            <input
-              type="text"
-              placeholder="輸入今日表現或給家長的提醒..."
-              value="${escapeHtml(entry.note || "")}"
-              class="note-input w-full px-3 py-2 rounded-xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-800 font-medium text-sm focus:outline-none focus:border-cocoa-500"
-            />
-          </td>
+        const row = document.createElement("div");
+        row.setAttribute("data-student-id", stu.id);
+        row.className = "p-4 sm:px-5 sm:py-3.5 hover:bg-cocoa-50 transition-colors flex flex-col xl:flex-row xl:items-center gap-3 xl:gap-4";
+        row.innerHTML = `
+          <!-- 編號 + 學生名字 -->
+          <div class="flex items-center gap-2.5 xl:w-44 shrink-0">
+            <span class="w-6 h-6 rounded-full bg-cocoa-200 text-cocoa-700 text-xs font-black flex items-center justify-center shrink-0">
+              ${idx + 1}
+            </span>
+            <span class="font-black text-cocoa-700 text-sm truncate">${idx + 1}. ${escapeHtml(stu.name)}</span>
+          </div>
+
+          <!-- 勾選區：作業已交 / 有沒有練單字 -->
+          <div class="flex flex-wrap items-center gap-4 shrink-0">
+            <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-cocoa-700 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                class="cute-checkbox hw-check"
+                ${entry.homeworkDone ? "checked" : ""}
+              />
+              <span>作業已交</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-cocoa-700 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                class="cute-checkbox vocab-check"
+                ${entry.vocabPracticed ? "checked" : ""}
+              />
+              <span>已練單字</span>
+            </label>
+          </div>
+
+          <!-- 考試成績（文字）與注意事項 -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 flex-1">
+            <div class="sm:col-span-4">
+              <input
+                type="text"
+                placeholder="成績（如 95分 / A+ / 補考）"
+                value="${escapeHtml(String(entry.score ?? ""))}"
+                class="score-input w-full px-3 py-2 rounded-xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-700 font-bold text-sm focus:outline-none focus:border-cocoa-500"
+              />
+            </div>
+            <div class="sm:col-span-8">
+              <input
+                type="text"
+                placeholder="學生需注意事項..."
+                value="${escapeHtml(entry.note || "")}"
+                class="note-input w-full px-3 py-2 rounded-xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-800 font-medium text-sm focus:outline-none focus:border-cocoa-500"
+              />
+            </div>
+          </div>
         `;
-        tbody.appendChild(tr);
+        listContainer.appendChild(row);
       });
     };
 
@@ -1122,13 +1069,13 @@
       const notebook = document.getElementById("teacherNotebookInput").value;
       const entries = {};
 
-      document.querySelectorAll("#teacherTableBody tr[data-student]").forEach((tr) => {
-        const name = tr.getAttribute("data-student");
-        entries[name] = {
-          homeworkDone: tr.querySelector(".hw-check").checked,
-          vocabPracticed: tr.querySelector(".vocab-check").checked,
-          score: tr.querySelector(".score-input").value.trim(),
-          note: tr.querySelector(".note-input").value.trim()
+      document.querySelectorAll("#teacherListContainer [data-student-id]").forEach((row) => {
+        const sid = row.getAttribute("data-student-id");
+        entries[sid] = {
+          homeworkDone: row.querySelector(".hw-check").checked,
+          vocabPracticed: row.querySelector(".vocab-check").checked,
+          score: row.querySelector(".score-input").value.trim(),
+          note: row.querySelector(".note-input").value.trim()
         };
       });
 
@@ -1192,9 +1139,25 @@
 
     // ==================== 確認視窗工具 ====================
     let pendingConfirmCallback = null;
-    function openConfirmModal(title, message, onConfirm) {
+    function openConfirmModal(title, message, onConfirm, renameInitialValue = null) {
       document.getElementById("confirmTitle").textContent = title;
       document.getElementById("confirmMessage").textContent = message;
+
+      let renameInput = document.getElementById("renameStudentModalInput");
+      if (renameInitialValue !== null) {
+        if (!renameInput) {
+          renameInput = document.createElement("input");
+          renameInput.id = "renameStudentModalInput";
+          renameInput.type = "text";
+          renameInput.className = "mt-3 w-full px-3.5 py-2 rounded-xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-700 font-bold text-sm focus:outline-none focus:border-cocoa-500";
+          document.getElementById("confirmMessage").insertAdjacentElement("afterend", renameInput);
+        }
+        renameInput.value = renameInitialValue;
+        renameInput.classList.remove("hidden");
+      } else if (renameInput) {
+        renameInput.classList.add("hidden");
+      }
+
       pendingConfirmCallback = onConfirm;
       document.getElementById("confirmModal").classList.remove("hidden");
     }
