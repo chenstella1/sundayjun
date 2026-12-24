@@ -19,26 +19,28 @@
             sans: ['"Nunito"', '"Noto Sans TC"', 'sans-serif'],
           },
           colors: {
-            lavender: {
-              50: '#FAF7FF',
-              100: '#F3ECFF',
-              200: '#E7D8FF',
-              300: '#D4B8FF',
-              400: '#BC8FFF',
-              500: '#9F62FA',
-              600: '#8440E5',
-              700: '#6D2BC2',
+            cocoa: {
+              50: '#FAF6F0',
+              100: '#F5EFE6',
+              200: '#EFE3D2',
+              300: '#E6DACB',
+              400: '#D8C3A5',
+              500: '#A47E5E',
+              600: '#8C6A4E',
+              700: '#72543B',
+              800: '#5A412D',
             },
-            mint: {
-              50: '#ECFDF5',
-              100: '#D1FAE5',
-              600: '#059669',
+            sage: {
+              50: '#E6F2EA',
+              100: '#D4E8DA',
+              600: '#3B6E4C',
+              700: '#2E573B',
             },
-            berry: {
-              50: '#FFF1F2',
-              100: '#FFE4E6',
-              500: '#F43F5E',
-              600: '#E11D48',
+            coral: {
+              50: '#FBEAE5',
+              100: '#F5D6CD',
+              500: '#C96A55',
+              600: '#A64B3B',
             }
           }
         }
@@ -47,21 +49,21 @@
   </script>
 
   <style>
-    /* 可愛淺紫背景紋理 */
+    /* 溫馨燕麥奶與點點背景紋理 */
     body {
-      background-color: #FAF7FF;
-      background-image: radial-gradient(#E7D8FF 1.5px, transparent 1.5px);
+      background-color: #FAF6F0;
+      background-image: radial-gradient(#E6DACB 1.5px, transparent 1.5px);
       background-size: 28px 28px;
-      color: #4A3A63;
+      color: #5A412D;
       min-height: 100vh;
     }
 
-    /* 柔和可愛卡片陰影 */
+    /* 柔和可愛奶白卡片陰影 */
     .cute-card {
-      background: #FFFFFF;
+      background: #FFFDFA;
       border-radius: 1.5rem;
-      box-shadow: 0 10px 25px -5px rgba(159, 98, 250, 0.12), 0 4px 10px -4px rgba(159, 98, 250, 0.08);
-      border: 2px solid #F3ECFF;
+      box-shadow: 0 10px 25px -5px rgba(140, 106, 78, 0.10), 0 4px 10px -4px rgba(140, 106, 78, 0.06);
+      border: 2px solid #E6DACB;
     }
 
     /* 浮動按鈕效果 */
@@ -75,15 +77,15 @@
       transform: translateY(0);
     }
 
-    /* 自訂可愛核取方塊 */
+    /* 自訂可愛核取方塊（抹茶鼠尾草綠） */
     .cute-checkbox {
       appearance: none;
       -webkit-appearance: none;
       width: 1.65rem;
       height: 1.65rem;
-      border: 2.5px solid #D4B8FF;
+      border: 2.5px solid #D8C3A5;
       border-radius: 0.6rem;
-      background-color: #FAF7FF;
+      background-color: #FAF6F0;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -91,8 +93,8 @@
       transition: all 0.2s ease;
     }
     .cute-checkbox:checked {
-      background-color: #10B981;
-      border-color: #10B981;
+      background-color: #3B6E4C;
+      border-color: #3B6E4C;
     }
     .cute-checkbox:checked::after {
       content: "✓";
@@ -114,16 +116,16 @@
 <body class="font-sans antialiased pb-16">
 
   <!-- 頂部導覽列 -->
-  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b-2 border-lavender-100 shadow-sm">
+  <header class="sticky top-0 z-30 bg-[#FFFDFA]/90 backdrop-blur-md border-b-2 border-cocoa-300 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <!-- 品牌 Logo -->
       <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchView('parent')">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-lavender-400 to-lavender-600 flex items-center justify-center text-white text-xl shadow-md">
-          💜
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cocoa-500 to-cocoa-700 flex items-center justify-center text-white text-xl shadow-md">
+          🧸
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-black text-lavender-700 leading-tight tracking-wide">國七班</h1>
-          <p class="text-[11px] font-medium text-lavender-500 -mt-0.5">聯絡簿與成績小天地</p>
+          <h1 class="text-lg sm:text-xl font-black text-cocoa-700 leading-tight tracking-wide">國七班</h1>
+          <p class="text-[11px] font-medium text-cocoa-500 -mt-0.5">聯絡簿與成績小天地</p>
         </div>
       </div>
 
@@ -132,7 +134,7 @@
         <button
           id="navParentBtn"
           onclick="switchView('parent')"
-          class="cute-btn px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-lavender-100 text-lavender-700 border border-lavender-200 flex items-center gap-1.5"
+          class="cute-btn px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-cocoa-200 text-cocoa-700 border border-cocoa-300 flex items-center gap-1.5"
         >
           <span>👨‍👩‍👧</span>
           <span class="hidden sm:inline">家長檢視</span>
@@ -141,7 +143,7 @@
         <button
           id="navTeacherBtn"
           onclick="openTeacherAccess()"
-          class="cute-btn px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-lavender-500 to-purple-500 text-white shadow-md flex items-center gap-1.5"
+          class="cute-btn px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cocoa-600 to-cocoa-500 hover:from-cocoa-700 hover:to-cocoa-600 text-white shadow-md flex items-center gap-1.5"
         >
           <span id="navTeacherIcon">🔐</span>
           <span id="navTeacherText">老師管理登入</span>
@@ -152,9 +154,9 @@
 
   <!-- 雲端同步狀態提示列 -->
   <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-3">
-    <div id="syncBanner" class="hidden rounded-2xl px-4 py-2 text-xs font-semibold flex items-center justify-between bg-lavender-100/80 text-lavender-700 border border-lavender-200">
+    <div id="syncBanner" class="hidden rounded-2xl px-4 py-2 text-xs font-semibold flex items-center justify-between bg-cocoa-200/80 text-cocoa-700 border border-cocoa-300">
       <span id="syncBannerText">正在連接資料庫...</span>
-      <span class="inline-block w-2 h-2 rounded-full bg-lavender-500 animate-pulse"></span>
+      <span class="inline-block w-2 h-2 rounded-full bg-cocoa-600 animate-pulse"></span>
     </div>
   </div>
 
@@ -164,25 +166,25 @@
     <!-- ==================== 1. 家長檢視頁面 ==================== -->
     <section id="parentView" class="space-y-6">
       <!-- 可愛標題橫幅 -->
-      <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-lavender-400 via-purple-400 to-fuchsia-400 p-6 sm:p-8 text-white shadow-lg">
+      <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-cocoa-600 via-cocoa-500 to-cocoa-400 p-6 sm:p-8 text-white shadow-lg">
         <div class="absolute -top-8 -right-8 w-36 h-36 bg-white/15 rounded-full blur-md"></div>
         <div class="absolute -bottom-10 -left-10 w-44 h-44 bg-white/15 rounded-full blur-md"></div>
         <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/25 backdrop-blur-sm text-xs font-bold mb-2">
-              ✨ 每日課堂即時報報
+              ☕ 每日課堂即時報報
             </span>
             <h2 class="text-2xl sm:text-3xl font-black tracking-wide drop-shadow-sm">
               國七班 聯絡簿與成績看板
             </h2>
-            <p class="text-white/90 text-sm sm:text-base mt-1 font-medium">
-              家長打開網頁即可隨時查看孩子今日作業繳交、考試分數與老師叮嚀 💜
+            <p class="text-white/95 text-sm sm:text-base mt-1 font-medium">
+              家長打開網頁即可隨時查看孩子作業繳交、練單字狀態、考試成績與老師叮嚀 🧸
             </p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <button
               onclick="refreshData()"
-              class="cute-btn px-4 py-2.5 rounded-2xl bg-white text-lavender-700 font-bold text-sm shadow-md flex items-center gap-2"
+              class="cute-btn px-4 py-2.5 rounded-2xl bg-[#FFFDFA] text-cocoa-700 font-bold text-sm shadow-md flex items-center gap-2"
             >
               <span id="refreshIcon">🔄</span>
               <span>重新整理 / 同步</span>
@@ -196,14 +198,14 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
           <!-- 日期選擇器 -->
           <div>
-            <label for="parentDateSelect" class="block text-xs font-bold text-lavender-600 mb-1.5 ml-1">
+            <label for="parentDateSelect" class="block text-xs font-bold text-cocoa-600 mb-1.5 ml-1">
               📅 選擇上課日期
             </label>
             <div class="flex gap-2">
               <select
                 id="parentDateSelect"
                 onchange="renderParentView()"
-                class="w-full px-4 py-2.5 rounded-2xl bg-lavender-50 border-2 border-lavender-200 text-lavender-700 font-bold text-sm focus:outline-none focus:border-lavender-400"
+                class="w-full px-4 py-2.5 rounded-2xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-700 font-bold text-sm focus:outline-none focus:border-cocoa-500"
               >
                 <!-- 動態產生日期選項 -->
               </select>
@@ -212,13 +214,13 @@
 
           <!-- 學生姓名篩選 -->
           <div>
-            <label for="parentStudentFilter" class="block text-xs font-bold text-lavender-600 mb-1.5 ml-1">
+            <label for="parentStudentFilter" class="block text-xs font-bold text-cocoa-600 mb-1.5 ml-1">
               🔍 學生姓名快速篩選
             </label>
             <select
               id="parentStudentFilter"
               onchange="renderParentView()"
-              class="w-full px-4 py-2.5 rounded-2xl bg-lavender-50 border-2 border-lavender-200 text-lavender-700 font-bold text-sm focus:outline-none focus:border-lavender-400"
+              class="w-full px-4 py-2.5 rounded-2xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-700 font-bold text-sm focus:outline-none focus:border-cocoa-500"
             >
               <option value="ALL">全部學生（顯示全班）</option>
               <!-- 動態產生學生選項 -->
@@ -233,17 +235,17 @@
       </div>
 
       <!-- 全班共同連絡本卡片 -->
-      <div class="cute-card p-5 sm:p-6 bg-gradient-to-br from-white to-lavender-50/70 border-2 border-lavender-200">
+      <div class="cute-card p-5 sm:p-6 bg-gradient-to-br from-[#FFFDFA] to-cocoa-100/70 border-2 border-cocoa-300">
         <div class="flex items-center gap-2.5 mb-3">
-          <div class="w-9 h-9 rounded-2xl bg-lavender-100 flex items-center justify-center text-lg">
+          <div class="w-9 h-9 rounded-2xl bg-cocoa-200 flex items-center justify-center text-lg">
             📒
           </div>
           <div>
-            <h3 class="text-base sm:text-lg font-black text-lavender-700">當天全班共同連絡本</h3>
-            <p id="parentNotebookDate" class="text-xs font-semibold text-lavender-500">載入中...</p>
+            <h3 class="text-base sm:text-lg font-black text-cocoa-700">當天全班共同連絡本</h3>
+            <p id="parentNotebookDate" class="text-xs font-semibold text-cocoa-500">載入中...</p>
           </div>
         </div>
-        <div id="parentNotebookContent" class="rounded-2xl bg-white/90 border border-lavender-100 p-4 text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line font-medium min-h-[70px]">
+        <div id="parentNotebookContent" class="rounded-2xl bg-white/90 border border-cocoa-300/70 p-4 text-sm sm:text-base text-cocoa-800 leading-relaxed whitespace-pre-line font-medium min-h-[70px]">
           尚無當天連絡本紀錄。
         </div>
       </div>
@@ -251,11 +253,11 @@
       <!-- 學生表現卡片網格 -->
       <div>
         <div class="flex items-center justify-between mb-3 px-1">
-          <h3 class="text-lg font-black text-lavender-700 flex items-center gap-2">
+          <h3 class="text-lg font-black text-cocoa-700 flex items-center gap-2">
             <span>🎒</span>
-            <span>學生作業與成績一覽</span>
+            <span>學生作業、練單字與成績一覽</span>
           </h3>
-          <span id="parentCardCount" class="text-xs font-bold px-3 py-1 rounded-full bg-lavender-100 text-lavender-700">
+          <span id="parentCardCount" class="text-xs font-bold px-3 py-1 rounded-full bg-cocoa-200 text-cocoa-700">
             共 0 位
           </span>
         </div>
@@ -266,9 +268,9 @@
 
         <!-- 無資料空狀態 -->
         <div id="parentEmptyState" class="hidden cute-card p-10 text-center">
-          <div class="text-5xl mb-3">🌸</div>
-          <h4 class="text-lg font-black text-lavender-700 mb-1">目前這個日期還沒有紀錄喔！</h4>
-          <p class="text-sm text-lavender-500 font-medium">請切換其他日期，或等待老師更新今日聯絡簿。</p>
+          <div class="text-5xl mb-3">🍪</div>
+          <h4 class="text-lg font-black text-cocoa-700 mb-1">目前這個日期還沒有紀錄喔！</h4>
+          <p class="text-sm text-cocoa-500 font-medium">請切換其他日期，或等待老師更新今日聯絡簿。</p>
         </div>
       </div>
     </section>
@@ -276,26 +278,26 @@
     <!-- ==================== 2. 老師管理後台 ==================== -->
     <section id="teacherView" class="hidden space-y-6">
       <!-- 後台標題與快速操作 -->
-      <div class="cute-card p-5 sm:p-6 bg-gradient-to-r from-lavender-100/90 to-purple-50 border-2 border-lavender-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="cute-card p-5 sm:p-6 bg-gradient-to-r from-cocoa-200/80 to-cocoa-100 border-2 border-cocoa-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-lavender-700 text-xs font-bold shadow-sm mb-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-cocoa-700 text-xs font-bold shadow-sm mb-2">
             👩‍🏫 老師管理後台（已登入）
           </span>
-          <h2 class="text-2xl font-black text-lavender-700">課堂紀錄填寫與管理</h2>
-          <p class="text-xs sm:text-sm text-lavender-600 font-medium mt-0.5">
+          <h2 class="text-2xl font-black text-cocoa-700">課堂紀錄填寫與管理</h2>
+          <p class="text-xs sm:text-sm text-cocoa-600 font-medium mt-0.5">
             帳號：<span class="font-bold">yhstella2@gmail.com</span>｜修改後記得點擊「儲存當日紀錄」喔！
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button
             onclick="switchView('parent')"
-            class="cute-btn px-4 py-2 rounded-2xl bg-white text-lavender-700 border-2 border-lavender-200 font-bold text-xs sm:text-sm"
+            class="cute-btn px-4 py-2 rounded-2xl bg-white text-cocoa-700 border-2 border-cocoa-300 font-bold text-xs sm:text-sm"
           >
             👀 預覽家長畫面
           </button>
           <button
             onclick="logoutTeacher()"
-            class="cute-btn px-4 py-2 rounded-2xl bg-berry-50 text-berry-600 border-2 border-berry-100 font-bold text-xs sm:text-sm"
+            class="cute-btn px-4 py-2 rounded-2xl bg-coral-50 text-coral-600 border-2 border-coral-100 font-bold text-xs sm:text-sm"
           >
             🚪 登出
           </button>
@@ -306,7 +308,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- 選擇上課日期 -->
         <div class="lg:col-span-5 cute-card p-5">
-          <h3 class="text-base font-black text-lavender-700 flex items-center gap-2 mb-3">
+          <h3 class="text-base font-black text-cocoa-700 flex items-center gap-2 mb-3">
             <span>📅</span>
             <span>1. 選擇或輸入上課日期</span>
           </h3>
@@ -314,19 +316,19 @@
             type="date"
             id="teacherDateInput"
             onchange="loadTeacherDateForm()"
-            class="w-full px-4 py-3 rounded-2xl bg-lavender-50 border-2 border-lavender-200 text-lavender-700 font-bold text-base focus:outline-none focus:border-lavender-400"
+            class="w-full px-4 py-3 rounded-2xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-700 font-bold text-base focus:outline-none focus:border-cocoa-500"
           />
-          <p class="text-xs text-lavender-500 mt-2.5 font-medium leading-relaxed">
+          <p class="text-xs text-cocoa-500 mt-2.5 font-medium leading-relaxed">
             💡 切換日期會自動載入該日期已儲存的資料；若為新日期，則會自動帶入固定學生名單供您勾選與輸入。
           </p>
-          <div id="teacherDateStatus" class="mt-3 px-3 py-2 rounded-xl bg-lavender-50 text-lavender-700 text-xs font-bold">
+          <div id="teacherDateStatus" class="mt-3 px-3 py-2 rounded-xl bg-cocoa-100 text-cocoa-700 text-xs font-bold">
             載入中...
           </div>
         </div>
 
         <!-- 管理固定學生名單 -->
         <div class="lg:col-span-7 cute-card p-5">
-          <h3 class="text-base font-black text-lavender-700 flex items-center gap-2 mb-3">
+          <h3 class="text-base font-black text-cocoa-700 flex items-center gap-2 mb-3">
             <span>🧸</span>
             <span>2. 管理固定學生名單</span>
           </h3>
@@ -336,11 +338,11 @@
               id="newStudentNameInput"
               placeholder="輸入新學生姓名（例如：王小明）"
               onkeydown="if(event.key==='Enter') addStudent()"
-              class="flex-1 px-4 py-2.5 rounded-2xl bg-lavender-50 border-2 border-lavender-200 text-lavender-700 font-bold text-sm focus:outline-none focus:border-lavender-400"
+              class="flex-1 px-4 py-2.5 rounded-2xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-700 font-bold text-sm focus:outline-none focus:border-cocoa-500"
             />
             <button
               onclick="addStudent()"
-              class="cute-btn px-4 py-2.5 rounded-2xl bg-lavender-500 text-white font-bold text-sm shadow-sm shrink-0"
+              class="cute-btn px-4 py-2.5 rounded-2xl bg-cocoa-600 hover:bg-cocoa-700 text-white font-bold text-sm shadow-sm shrink-0"
             >
               ➕ 新增學生
             </button>
@@ -353,7 +355,7 @@
 
       <!-- 步驟 3：當天全班連絡本 -->
       <div class="cute-card p-5">
-        <h3 class="text-base font-black text-lavender-700 flex items-center gap-2 mb-3">
+        <h3 class="text-base font-black text-cocoa-700 flex items-center gap-2 mb-3">
           <span>📒</span>
           <span>3. 當天連絡本（全班共同顯示）</span>
         </h3>
@@ -361,45 +363,58 @@
           id="teacherNotebookInput"
           rows="4"
           placeholder="請輸入今日回家作業、下次小考範圍或給家長的提醒事項..."
-          class="w-full px-4 py-3 rounded-2xl bg-lavender-50 border-2 border-lavender-200 text-slate-700 font-medium text-sm sm:text-base focus:outline-none focus:border-lavender-400 leading-relaxed"
+          class="w-full px-4 py-3 rounded-2xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-800 font-medium text-sm sm:text-base focus:outline-none focus:border-cocoa-500 leading-relaxed"
         ></textarea>
       </div>
 
-      <!-- 步驟 4：個別學生作業、成績與注意事項 -->
+      <!-- 步驟 4：個別學生作業、練單字、成績與注意事項 -->
       <div class="cute-card p-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <h3 class="text-base font-black text-lavender-700 flex items-center gap-2">
+          <h3 class="text-base font-black text-cocoa-700 flex items-center gap-2">
             <span>✏️</span>
-            <span>4. 學生作業、考試成績與注意事項</span>
+            <span>4. 學生作業、練單字、成績與注意事項</span>
           </h3>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <button
               onclick="checkAllHomework(true)"
-              class="cute-btn px-3 py-1.5 rounded-xl bg-mint-50 text-mint-600 border border-emerald-200 text-xs font-bold"
+              class="cute-btn px-3 py-1.5 rounded-xl bg-sage-50 text-sage-600 border border-sage-100 text-xs font-bold"
             >
-              ✅ 全部設為已交
+              ✅ 作業全勾
+            </button>
+            <button
+              onclick="checkAllVocab(true)"
+              class="cute-btn px-3 py-1.5 rounded-xl bg-sage-50 text-sage-600 border border-sage-100 text-xs font-bold"
+            >
+              ⭐ 單字全勾
             </button>
             <button
               onclick="checkAllHomework(false)"
-              class="cute-btn px-3 py-1.5 rounded-xl bg-berry-50 text-berry-600 border border-rose-200 text-xs font-bold"
+              class="cute-btn px-3 py-1.5 rounded-xl bg-coral-50 text-coral-600 border border-coral-100 text-xs font-bold"
             >
-              ⬜ 全部取消勾選
+              ⬜ 作業全取消
+            </button>
+            <button
+              onclick="checkAllVocab(false)"
+              class="cute-btn px-3 py-1.5 rounded-xl bg-coral-50 text-coral-600 border border-coral-100 text-xs font-bold"
+            >
+              ⬜ 單字全取消
             </button>
           </div>
         </div>
 
         <!-- 響應式表格容器 -->
-        <div class="overflow-x-auto rounded-2xl border-2 border-lavender-100">
-          <table class="w-full text-left border-collapse min-w-[680px]">
+        <div class="overflow-x-auto rounded-2xl border-2 border-cocoa-300">
+          <table class="w-full text-left border-collapse min-w-[780px]">
             <thead>
-              <tr class="bg-lavender-100/70 text-lavender-700 text-xs sm:text-sm font-black">
+              <tr class="bg-cocoa-200/70 text-cocoa-700 text-xs sm:text-sm font-black">
                 <th class="py-3.5 px-4 w-32">學生名字</th>
-                <th class="py-3.5 px-3 w-28 text-center">作業已交</th>
-                <th class="py-3.5 px-3 w-36">當天考試成績</th>
+                <th class="py-3.5 px-3 w-24 text-center">作業已交</th>
+                <th class="py-3.5 px-3 w-28 text-center">有沒有練單字</th>
+                <th class="py-3.5 px-3 w-44">當天考試成績</th>
                 <th class="py-3.5 px-4">學生需注意事項</th>
               </tr>
             </thead>
-            <tbody id="teacherTableBody" class="divide-y divide-lavender-100 bg-white">
+            <tbody id="teacherTableBody" class="divide-y divide-cocoa-200 bg-white">
               <!-- 動態產生輸入列 -->
             </tbody>
           </table>
@@ -409,7 +424,7 @@
         <div class="mt-6 flex flex-col sm:flex-row items-center justify-end gap-3">
           <button
             onclick="saveTodayRecord()"
-            class="cute-btn w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-lavender-500 to-purple-500 text-white font-black text-base shadow-lg flex items-center justify-center gap-2"
+            class="cute-btn w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-cocoa-600 to-cocoa-500 hover:from-cocoa-700 hover:to-cocoa-600 text-white font-black text-base shadow-lg flex items-center justify-center gap-2"
           >
             <span>💾</span>
             <span>儲存當日紀錄</span>
@@ -419,20 +434,20 @@
 
       <!-- 資料備份與工具區 -->
       <div class="cute-card p-5">
-        <h3 class="text-base font-black text-lavender-700 flex items-center gap-2 mb-3">
+        <h3 class="text-base font-black text-cocoa-700 flex items-center gap-2 mb-3">
           <span>🧰</span>
           <span>資料備份與管理小工具</span>
         </h3>
         <div class="flex flex-wrap gap-2.5">
           <button
             onclick="exportJsonBackup()"
-            class="cute-btn px-4 py-2.5 rounded-2xl bg-lavender-50 text-lavender-700 border-2 border-lavender-200 font-bold text-xs sm:text-sm flex items-center gap-1.5"
+            class="cute-btn px-4 py-2.5 rounded-2xl bg-cocoa-100 text-cocoa-700 border-2 border-cocoa-300 font-bold text-xs sm:text-sm flex items-center gap-1.5"
           >
             <span>📤</span>
             <span>匯出 JSON 備份</span>
           </button>
 
-          <label class="cute-btn px-4 py-2.5 rounded-2xl bg-lavender-50 text-lavender-700 border-2 border-lavender-200 font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+          <label class="cute-btn px-4 py-2.5 rounded-2xl bg-cocoa-100 text-cocoa-700 border-2 border-cocoa-300 font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
             <span>📥</span>
             <span>匯入 JSON 備份</span>
             <input type="file" accept=".json" onchange="importJsonBackup(event)" class="hidden" />
@@ -440,7 +455,7 @@
 
           <button
             onclick="confirmClearData()"
-            class="cute-btn px-4 py-2.5 rounded-2xl bg-berry-50 text-berry-600 border-2 border-berry-100 font-bold text-xs sm:text-sm flex items-center gap-1.5"
+            class="cute-btn px-4 py-2.5 rounded-2xl bg-coral-50 text-coral-600 border-2 border-coral-100 font-bold text-xs sm:text-sm flex items-center gap-1.5"
           >
             <span>🧹</span>
             <span>重置範例資料</span>
@@ -451,50 +466,50 @@
   </main>
 
   <!-- ==================== 老師登入 Modal ==================== -->
-  <div id="loginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-purple-950/35 backdrop-blur-sm">
+  <div id="loginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-cocoa-800/35 backdrop-blur-sm">
     <div class="cute-card w-full max-w-md p-6 sm:p-7 relative">
       <button
         onclick="closeLoginModal()"
-        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-lavender-100 text-lavender-600 font-bold hover:bg-lavender-200"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cocoa-200 text-cocoa-700 font-bold hover:bg-cocoa-300"
       >
         ✕
       </button>
 
       <div class="text-center mb-5">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-lavender-400 to-purple-500 text-white text-2xl flex items-center justify-center shadow-md mb-3">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-cocoa-500 to-cocoa-700 text-white text-2xl flex items-center justify-center shadow-md mb-3">
           🔐
         </div>
-        <h3 class="text-xl font-black text-lavender-700">老師管理後台登入</h3>
-        <p class="text-xs text-lavender-500 font-medium mt-1">請輸入管理者帳號與密碼以編輯聯絡簿與成績</p>
+        <h3 class="text-xl font-black text-cocoa-700">老師管理後台登入</h3>
+        <p class="text-xs text-cocoa-500 font-medium mt-1">請輸入管理者帳號與密碼以編輯聯絡簿與成績</p>
       </div>
 
       <form onsubmit="handleLogin(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-lavender-600 mb-1.5 ml-1">管理者帳號 (Email)</label>
+          <label class="block text-xs font-bold text-cocoa-600 mb-1.5 ml-1">管理者帳號 (Email)</label>
           <input
             type="email"
             id="loginEmail"
             required
             placeholder="yhstella2@gmail.com"
-            class="w-full px-4 py-3 rounded-2xl bg-lavender-50 border-2 border-lavender-200 text-lavender-700 font-bold text-sm focus:outline-none focus:border-lavender-400"
+            class="w-full px-4 py-3 rounded-2xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-700 font-bold text-sm focus:outline-none focus:border-cocoa-500"
           />
         </div>
         <div>
-          <label class="block text-xs font-bold text-lavender-600 mb-1.5 ml-1">密碼</label>
+          <label class="block text-xs font-bold text-cocoa-600 mb-1.5 ml-1">密碼</label>
           <input
             type="password"
             id="loginPassword"
             required
             placeholder="請輸入密碼"
-            class="w-full px-4 py-3 rounded-2xl bg-lavender-50 border-2 border-lavender-200 text-lavender-700 font-bold text-sm focus:outline-none focus:border-lavender-400"
+            class="w-full px-4 py-3 rounded-2xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-700 font-bold text-sm focus:outline-none focus:border-cocoa-500"
           />
         </div>
-        <p id="loginError" class="hidden text-xs font-bold text-berry-600 bg-berry-50 px-3 py-2 rounded-xl border border-berry-100">
+        <p id="loginError" class="hidden text-xs font-bold text-coral-600 bg-coral-50 px-3 py-2 rounded-xl border border-coral-100">
           帳號或密碼不正確，請再試一次！
         </p>
         <button
           type="submit"
-          class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-lavender-500 to-purple-500 text-white font-black text-sm shadow-md"
+          class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-cocoa-600 to-cocoa-500 hover:from-cocoa-700 hover:to-cocoa-600 text-white font-black text-sm shadow-md"
         >
           進入管理後台 ✨
         </button>
@@ -503,21 +518,21 @@
   </div>
 
   <!-- ==================== 通用確認對話框 Modal (取代 confirm) ==================== -->
-  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-purple-950/35 backdrop-blur-sm">
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-cocoa-800/35 backdrop-blur-sm">
     <div class="cute-card w-full max-w-sm p-6 text-center">
       <div class="text-4xl mb-2">🥺</div>
-      <h4 id="confirmTitle" class="text-lg font-black text-lavender-700 mb-2">確定要執行嗎？</h4>
-      <p id="confirmMessage" class="text-sm text-lavender-600 font-medium mb-5">這個動作無法復原喔。</p>
+      <h4 id="confirmTitle" class="text-lg font-black text-cocoa-700 mb-2">確定要執行嗎？</h4>
+      <p id="confirmMessage" class="text-sm text-cocoa-600 font-medium mb-5">這個動作無法復原喔。</p>
       <div class="flex gap-2.5 justify-center">
         <button
           onclick="closeConfirmModal()"
-          class="cute-btn px-5 py-2.5 rounded-2xl bg-lavender-100 text-lavender-700 font-bold text-sm"
+          class="cute-btn px-5 py-2.5 rounded-2xl bg-cocoa-200 text-cocoa-700 font-bold text-sm"
         >
           取消
         </button>
         <button
           id="confirmActionBtn"
-          class="cute-btn px-5 py-2.5 rounded-2xl bg-berry-500 text-white font-bold text-sm shadow-sm"
+          class="cute-btn px-5 py-2.5 rounded-2xl bg-coral-500 text-white font-bold text-sm shadow-sm"
         >
           確定
         </button>
@@ -528,7 +543,7 @@
   <!-- ==================== Toast 提示訊息 ==================== -->
   <div
     id="toast"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-lavender-700 text-white font-bold text-sm shadow-xl flex items-center gap-2"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-cocoa-700 text-white font-bold text-sm shadow-xl flex items-center gap-2"
   >
     <span id="toastIcon">✨</span>
     <span id="toastText">已儲存成功！</span>
@@ -554,20 +569,20 @@
       return `${y}-${m}-${day}`;
     }
 
-    // 預設範例資料
+    // 預設範例資料（示範純文字成績與練單字欄位）
     function getDefaultData() {
       const today = getTodayString();
       return {
         students: ["陳小兔", "林小熊", "張小貓", "王小狗", "黃小鴨"],
         records: {
           [today]: {
-            notebook: "1. 國文習作第 3 課完成並請家長簽名。\n2. 英文單字 Unit 2 下週一小考，記得複習！\n3. 記得攜帶水壺與衛生紙喔 💜",
+            notebook: "1. 國文習作第 3 課完成並請家長簽名。\n2. 英文單字 Unit 2 下週一小考，記得每天練習單字！\n3. 記得攜帶水壺與衛生紙喔 🧸",
             entries: {
-              "陳小兔": { homeworkDone: true, score: "96", note: "表現很棒，字跡非常工整！" },
-              "林小熊": { homeworkDone: true, score: "88", note: "計算粗心錯一題，回家再檢查一下喔。" },
-              "張小貓": { homeworkDone: false, score: "79", note: "今日習作忘記帶，明天記得補交。" },
-              "王小狗": { homeworkDone: true, score: "92", note: "課堂積極回答問題，很棒！" },
-              "黃小鴨": { homeworkDone: true, score: "85", note: "穩定進步中，繼續加油 ✨" }
+              "陳小兔": { homeworkDone: true, vocabPracticed: true, score: "96分", note: "表現很棒，字跡非常工整！" },
+              "林小熊": { homeworkDone: true, vocabPracticed: true, score: "88 / 進步很多", note: "計算粗心錯一題，回家再檢查一下喔。" },
+              "張小貓": { homeworkDone: false, vocabPracticed: false, score: "補考待完成", note: "今日習作忘記帶，單字也要記得練習。" },
+              "王小狗": { homeworkDone: true, vocabPracticed: true, score: "A+", note: "課堂積極回答問題，很棒！" },
+              "黃小鴨": { homeworkDone: true, vocabPracticed: false, score: "85分", note: "穩定進步中，回家記得練單字 ✨" }
             }
           }
         }
@@ -727,14 +742,14 @@
         }
         parentView.classList.add("hidden");
         teacherView.classList.remove("hidden");
-        navParentBtn.classList.remove("bg-lavender-100", "text-lavender-700");
-        navParentBtn.classList.add("bg-white", "text-lavender-600");
+        navParentBtn.classList.remove("bg-cocoa-200", "text-cocoa-700");
+        navParentBtn.classList.add("bg-white", "text-cocoa-600");
         loadTeacherDateForm();
       } else {
         teacherView.classList.add("hidden");
         parentView.classList.remove("hidden");
-        navParentBtn.classList.add("bg-lavender-100", "text-lavender-700");
-        navParentBtn.classList.remove("bg-white", "text-lavender-600");
+        navParentBtn.classList.add("bg-cocoa-200", "text-cocoa-700");
+        navParentBtn.classList.remove("bg-white", "text-cocoa-600");
         renderParentView();
       }
     };
@@ -856,25 +871,19 @@
       // 統計
       let doneCount = 0;
       let notDoneCount = 0;
-      let scoreSum = 0;
-      let scoreCount = 0;
+      let vocabDoneCount = 0;
 
       students.forEach((name) => {
-        const entry = record.entries?.[name] || { homeworkDone: false, score: "", note: "" };
+        const entry = record.entries?.[name] || { homeworkDone: false, vocabPracticed: false, score: "", note: "" };
         if (entry.homeworkDone) doneCount++;
         else notDoneCount++;
-        const num = Number(entry.score);
-        if (entry.score !== "" && !Number.isNaN(num)) {
-          scoreSum += num;
-          scoreCount++;
-        }
+        if (entry.vocabPracticed) vocabDoneCount++;
       });
 
-      const avgScore = scoreCount > 0 ? Math.round((scoreSum / scoreCount) * 10) / 10 : "-";
       summaryStatsEl.innerHTML = `
-        <span class="px-3 py-1.5 rounded-2xl bg-mint-50 text-mint-600 border border-emerald-200 text-xs font-black">✅ 已交 ${doneCount}</span>
-        <span class="px-3 py-1.5 rounded-2xl bg-berry-50 text-berry-600 border border-rose-200 text-xs font-black">⏰ 未交 ${notDoneCount}</span>
-        <span class="px-3 py-1.5 rounded-2xl bg-lavender-100 text-lavender-700 border border-lavender-200 text-xs font-black">📊 均分 ${avgScore}</span>
+        <span class="px-3 py-1.5 rounded-2xl bg-sage-50 text-sage-600 border border-sage-100 text-xs font-black">✅ 作業已交 ${doneCount}</span>
+        <span class="px-3 py-1.5 rounded-2xl bg-coral-50 text-coral-600 border border-coral-100 text-xs font-black">⏰ 作業未交 ${notDoneCount}</span>
+        <span class="px-3 py-1.5 rounded-2xl bg-cocoa-200 text-cocoa-700 border border-cocoa-300 text-xs font-black">⭐ 已練單字 ${vocabDoneCount}/${students.length}</span>
       `;
 
       cardCountEl.textContent = `顯示 ${filteredStudents.length} 位`;
@@ -885,54 +894,52 @@
       }
 
       filteredStudents.forEach((name) => {
-        const entry = record.entries?.[name] || { homeworkDone: false, score: "", note: "" };
+        const entry = record.entries?.[name] || { homeworkDone: false, vocabPracticed: false, score: "", note: "" };
         const isDone = Boolean(entry.homeworkDone);
-        const hasScore = entry.score !== "" && entry.score !== null && entry.score !== undefined;
-
-        const scoreNum = Number(entry.score);
-        let scoreBadgeClass = "bg-lavender-100 text-lavender-700 border-lavender-200";
-        if (hasScore && !Number.isNaN(scoreNum)) {
-          if (scoreNum >= 90) scoreBadgeClass = "bg-emerald-50 text-emerald-700 border-emerald-200";
-          else if (scoreNum >= 75) scoreBadgeClass = "bg-amber-50 text-amber-700 border-amber-200";
-          else scoreBadgeClass = "bg-rose-50 text-rose-700 border-rose-200";
-        }
+        const isVocabDone = Boolean(entry.vocabPracticed);
+        const scoreText = entry.score !== null && entry.score !== undefined ? String(entry.score).trim() : "";
 
         const card = document.createElement("div");
-        card.className = "cute-card p-5 flex flex-col justify-between gap-4 hover:border-lavender-300 transition-colors";
+        card.className = "cute-card p-5 flex flex-col justify-between gap-4 hover:border-cocoa-400 transition-colors";
         card.innerHTML = `
           <div>
-            <!-- 頭部：學生姓名 + 分數徽章 -->
+            <!-- 頭部：學生姓名 + 純文字考試成績徽章 -->
             <div class="flex items-start justify-between gap-3 mb-3">
               <div>
-                <p class="text-[11px] font-bold text-lavender-400">📅 ${dateVal}</p>
-                <h4 class="text-xl font-black text-lavender-700 mt-0.5 flex items-center gap-1.5">
-                  <span>🐥</span>
+                <p class="text-[11px] font-bold text-cocoa-500">📅 ${dateVal}</p>
+                <h4 class="text-xl font-black text-cocoa-700 mt-0.5 flex items-center gap-1.5">
+                  <span>🧸</span>
                   <span>${escapeHtml(name)}</span>
                 </h4>
               </div>
-              <div class="px-3.5 py-2 rounded-2xl border-2 text-center min-w-[74px] ${scoreBadgeClass}">
-                <div class="text-[10px] font-bold opacity-80">考試成績</div>
-                <div class="text-xl font-black leading-none mt-0.5">${hasScore ? escapeHtml(String(entry.score)) : "--"}</div>
+              <div class="px-3 py-2 rounded-2xl border-2 text-center max-w-[140px] bg-cocoa-100 text-cocoa-700 border-cocoa-300">
+                <div class="text-[10px] font-bold text-cocoa-500">考試成績</div>
+                <div class="text-sm font-black leading-tight mt-0.5 break-words">${scoreText ? escapeHtml(scoreText) : "—"}</div>
               </div>
             </div>
 
-            <!-- 作業繳交標籤 -->
-            <div class="mb-3">
+            <!-- 作業繳交與練單字狀態標籤（並列顯示） -->
+            <div class="flex flex-wrap items-center gap-2 mb-3">
               ${
                 isDone
-                  ? `<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-mint-50 text-mint-600 border border-emerald-200 text-xs font-black">✅ 當天作業已交</span>`
-                  : `<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-berry-50 text-berry-600 border border-rose-200 text-xs font-black">🎀 作業尚未繳交</span>`
+                  ? `<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-sage-50 text-sage-600 border border-sage-100 text-xs font-black">✅ 作業已交</span>`
+                  : `<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-coral-50 text-coral-600 border border-coral-100 text-xs font-black">⏰ 作業未交</span>`
+              }
+              ${
+                isVocabDone
+                  ? `<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-sage-50 text-sage-600 border border-sage-100 text-xs font-black">⭐ 已練單字</span>`
+                  : `<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-coral-50 text-coral-600 border border-coral-100 text-xs font-black">📝 未練單字</span>`
               }
             </div>
           </div>
 
           <!-- 注意事項區塊 -->
-          <div class="rounded-2xl bg-lavender-50/80 border border-lavender-100 p-3.5">
-            <div class="text-[11px] font-black text-lavender-600 mb-1 flex items-center gap-1">
+          <div class="rounded-2xl bg-cocoa-50 border border-cocoa-300/80 p-3.5">
+            <div class="text-[11px] font-black text-cocoa-600 mb-1 flex items-center gap-1">
               <span>💬</span>
               <span>學生需注意事項</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
+            <p class="text-xs sm:text-sm text-cocoa-800 font-medium leading-relaxed">
               ${entry.note?.trim() ? escapeHtml(entry.note) : "今日表現穩定，無特別提醒事項 ✨"}
             </p>
           </div>
@@ -964,12 +971,12 @@
 
       appData.students.forEach((name) => {
         const chip = document.createElement("span");
-        chip.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-lavender-100 text-lavender-700 text-xs font-bold border border-lavender-200";
+        chip.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cocoa-200 text-cocoa-700 text-xs font-bold border border-cocoa-300";
         chip.innerHTML = `
           <span>${escapeHtml(name)}</span>
           <button
             onclick="removeStudent('${escapeJs(name)}')"
-            class="w-4 h-4 rounded-full bg-white text-berry-500 hover:bg-berry-500 hover:text-white flex items-center justify-center text-[10px] font-black transition-colors"
+            class="w-4 h-4 rounded-full bg-white text-coral-600 hover:bg-coral-500 hover:text-white flex items-center justify-center text-[10px] font-black transition-colors"
             title="移除學生"
           >✕</button>
         `;
@@ -1019,6 +1026,7 @@
           const s = tr.getAttribute("data-student");
           tempEntries[s] = {
             homeworkDone: tr.querySelector(".hw-check").checked,
+            vocabPracticed: tr.querySelector(".vocab-check").checked,
             score: tr.querySelector(".score-input").value,
             note: tr.querySelector(".note-input").value
           };
@@ -1032,10 +1040,10 @@
 
       if (existingRecord) {
         statusEl.textContent = `✅ ${dateVal} 已有儲存紀錄（修改後請再次點擊儲存）`;
-        statusEl.className = "mt-3 px-3 py-2 rounded-xl bg-mint-50 text-mint-600 text-xs font-bold border border-emerald-200";
+        statusEl.className = "mt-3 px-3 py-2 rounded-xl bg-sage-50 text-sage-600 text-xs font-bold border border-sage-100";
       } else {
         statusEl.textContent = `✨ ${dateVal} 為全新日期，填寫完成後請記得儲存喔！`;
-        statusEl.className = "mt-3 px-3 py-2 rounded-xl bg-lavender-50 text-lavender-700 text-xs font-bold border border-lavender-200";
+        statusEl.className = "mt-3 px-3 py-2 rounded-xl bg-cocoa-100 text-cocoa-700 text-xs font-bold border border-cocoa-300";
       }
 
       tbody.innerHTML = "";
@@ -1044,33 +1052,40 @@
           tempEntries[name] ||
           existingRecord?.entries?.[name] || {
             homeworkDone: false,
+            vocabPracticed: false,
             score: "",
             note: ""
           };
 
         const tr = document.createElement("tr");
         tr.setAttribute("data-student", name);
-        tr.className = "hover:bg-lavender-50/50 transition-colors";
+        tr.className = "hover:bg-cocoa-50 transition-colors";
         tr.innerHTML = `
-          <td class="py-3.5 px-4 font-black text-lavender-700 text-sm whitespace-nowrap">
-            🐥 ${escapeHtml(name)}
+          <td class="py-3.5 px-4 font-black text-cocoa-700 text-sm whitespace-nowrap">
+            🧸 ${escapeHtml(name)}
           </td>
           <td class="py-3.5 px-3 text-center">
             <input
               type="checkbox"
               class="cute-checkbox hw-check"
               ${entry.homeworkDone ? "checked" : ""}
+              title="作業已交"
+            />
+          </td>
+          <td class="py-3.5 px-3 text-center">
+            <input
+              type="checkbox"
+              class="cute-checkbox vocab-check"
+              ${entry.vocabPracticed ? "checked" : ""}
+              title="有沒有練單字"
             />
           </td>
           <td class="py-3.5 px-3">
             <input
-              type="number"
-              min="0"
-              max="100"
-              step="any"
-              placeholder="例如 95"
+              type="text"
+              placeholder="如 95分 / A+ / 補考"
               value="${escapeHtml(String(entry.score ?? ""))}"
-              class="score-input w-full px-3 py-2 rounded-xl bg-lavender-50 border-2 border-lavender-200 text-lavender-700 font-bold text-sm focus:outline-none focus:border-lavender-400"
+              class="score-input w-full px-3 py-2 rounded-xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-700 font-bold text-sm focus:outline-none focus:border-cocoa-500"
             />
           </td>
           <td class="py-3.5 px-4">
@@ -1078,7 +1093,7 @@
               type="text"
               placeholder="輸入今日表現或給家長的提醒..."
               value="${escapeHtml(entry.note || "")}"
-              class="note-input w-full px-3 py-2 rounded-xl bg-lavender-50 border-2 border-lavender-200 text-slate-700 font-medium text-sm focus:outline-none focus:border-lavender-400"
+              class="note-input w-full px-3 py-2 rounded-xl bg-cocoa-50 border-2 border-cocoa-300 text-cocoa-800 font-medium text-sm focus:outline-none focus:border-cocoa-500"
             />
           </td>
         `;
@@ -1090,7 +1105,14 @@
       document.querySelectorAll("#teacherTableBody .hw-check").forEach((cb) => {
         cb.checked = checked;
       });
-      showToast(checked ? "已將全班設為作業已交！" : "已取消全班勾選", checked ? "✅" : "⬜");
+      showToast(checked ? "已將全班設為作業已交！" : "已取消全班作業勾選", checked ? "✅" : "⬜");
+    };
+
+    window.checkAllVocab = function (checked) {
+      document.querySelectorAll("#teacherTableBody .vocab-check").forEach((cb) => {
+        cb.checked = checked;
+      });
+      showToast(checked ? "已將全班設為已練單字！" : "已取消全班單字勾選", checked ? "⭐" : "⬜");
     };
 
     window.saveTodayRecord = async function () {
@@ -1104,6 +1126,7 @@
         const name = tr.getAttribute("data-student");
         entries[name] = {
           homeworkDone: tr.querySelector(".hw-check").checked,
+          vocabPracticed: tr.querySelector(".vocab-check").checked,
           score: tr.querySelector(".score-input").value.trim(),
           note: tr.querySelector(".note-input").value.trim()
         };
